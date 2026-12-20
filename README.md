@@ -2,6 +2,43 @@
 
 A deterministic RISC-V RV64 emulator core in Rust, built milestone by milestone.
 
+## Goal
+
+The goal is to reproduce the behavior of a RISC-V processor in software,
+starting with instruction decoding and execution, then progressively
+implementing memory management, privileged execution, interrupts, system
+calls and device emulation.
+
+This is not intended to be a simple instruction interpreter. The long-term
+ambition is to create a complete enough virtual RISC-V machine to load real
+ELF64 executables, execute programs reliably and ultimately boot a small
+RISC-V operating system.
+
+The emulator is being developed in Rust, with an emphasis on architectural
+correctness, deterministic execution, modular design and extensive automated
+testing.
+
+## Project ambitions
+
+The project will progressively work toward:
+
+- **RV64I instruction execution:** Implement the base 64-bit integer
+  instruction set, including arithmetic, logical operations, branches, jumps
+  and memory access.
+- **Extended instruction sets:** Add the multiplication, division and atomic
+  instruction extensions (M and A).
+- **Executable loading:** Load and execute real RISC-V ELF64 binaries.
+- **Privileged architecture:** Implement machine and supervisor privilege
+  modes, control and status registers, exceptions and interrupts.
+- **Virtual memory:** Implement address translation and Sv39 paging.
+- **System interaction:** Support system calls and basic emulated devices.
+- **Operating-system execution:** Work toward booting a small RISC-V
+  operating system inside the emulator.
+- **Correctness and performance:** Validate behavior against precompiled
+  architectural test binaries and build reproducible performance benchmarks.
+
+## Status
+
 | Milestone | Scope | Status |
 |-----------|-------|--------|
 | M1 | RV64I instruction decoder | done |
@@ -118,3 +155,7 @@ overflow-checked arithmetic and never wrap.
   parcels if the C extension were added.
 - Bit-manipulation (Zb*) and hypervisor encodings in the base opcodes are
   reported as `Illegal`, not `Unsupported`.
+
+## License
+
+Released under the [MIT License](LICENSE).

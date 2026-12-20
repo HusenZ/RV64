@@ -3,6 +3,8 @@ name = "rv64emu"
 version = "0.1.0"
 edition = "2024"
 description = "A deterministic RISC-V RV64 emulator core (M1: RV64I decoder, M2: RV64I execution)."
+license = "MIT"
+repository = "https://github.com/HusenZ/RV64"
 publish = false
 
 # The emulator core is intentionally dependency-free so that it builds offline
