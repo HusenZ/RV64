@@ -1,0 +1,25 @@
+[package]
+name = "rv64emu"
+version = "0.1.0"
+edition = "2024"
+description = "A deterministic RISC-V RV64 emulator core (M1: RV64I decoder, M2: RV64I execution)."
+publish = false
+
+# The emulator core is intentionally dependency-free so that it builds offline
+# and its behaviour is fully determined by this repository.
+[dependencies]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+# Expected emulator errors must surface as `Result`s, never as panics.
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+
+[profile.test]
+# The decoder sweep tests decode millions of words; keep them fast in debug.
+opt-level = 1
